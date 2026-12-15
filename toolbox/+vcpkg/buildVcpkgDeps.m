@@ -124,10 +124,9 @@ else
         else
             [sgHWConfigObj, ~] = slrealtime.internal.HardwareConfig.getHWConfigObjectByName('Speedgoat I/O Blockset');
         end
-        hasSpeedgoatPath = ~isempty(sgHWConfigObj);
 
         % Error out if no compilation path is available
-        if ~hasSpeedgoatPath
+        if isempty(sgHWConfigObj)
             error(message('slrealtime:hwconfig:noAddOnsInstalled'));
         end
 
