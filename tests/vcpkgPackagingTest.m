@@ -58,7 +58,8 @@ classdef vcpkgPackagingTest < matlab.unittest.TestCase
 
             config = fileread(fullfile(installerFolder, 'metadata', 'configuration.xml'));
             requirements = fileread(fullfile(installerFolder, 'metadata', 'systemRequirements.xml'));
-            testCase.verifySubstring(config, '<matlabPath></matlabPath>');
+            % The toolbox root is serialized as an empty path or '/'.
+            testCase.verifyMatches(config, '<matlabPath>/?</matlabPath>');
             testCase.verifySubstring(config, '<matlabPath>/overlay-triplets</matlabPath>');
             testCase.verifySubstring(config, '<gettingStartedDocPath>gettingStarted.mlx</gettingStartedDocPath>');
             testCase.verifySubstring(requirements, 'start="R2020b"');
